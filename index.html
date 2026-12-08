@@ -33,6 +33,8 @@
       --tag-sim-fg: #166534;
       --tag-act-bg: #e0f2fe;
       --tag-act-fg: #075985;
+      --tag-form-bg: #fef3c7;
+      --tag-form-fg: #92400e;
     }
 
     body.dark {
@@ -62,6 +64,8 @@
       --tag-sim-fg: #6ee7b7;
       --tag-act-bg: rgba(56, 189, 248, 0.18);
       --tag-act-fg: #7dd3fc;
+      --tag-form-bg: rgba(251, 191, 36, 0.18);
+      --tag-form-fg: #fcd34d;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -402,6 +406,7 @@
 
     .tag-sim { background: var(--tag-sim-bg); color: var(--tag-sim-fg); }
     .tag-act { background: var(--tag-act-bg); color: var(--tag-act-fg); }
+    .tag-form { background: var(--tag-form-bg); color: var(--tag-form-fg); }
 
     .card h3 {
       font-size: 1.03rem;
@@ -536,10 +541,10 @@
   <section class="hero">
     <div class="hero-inner">
       <div>
-        <div class="hero-kicker">Simulaciones interactivas por tema</div>
+        <div class="hero-kicker">Simulaciones interactivas y formularios por tema</div>
         <h1>Simuladores de Física</h1>
         <p>
-          Explorá los simuladores organizados por bloque temático. Para repartidos, guías de laboratorio
+          Explorá los simuladores y formularios organizados por bloque temático. Para repartidos, guías de laboratorio
           y actividades en PDF, accedé al catálogo completo.
         </p>
         <div class="hero-actions">
@@ -645,8 +650,8 @@
       <div class="division-box">
         <div class="division-header">
           <div>
-            <h2>Simuladores · Electromagnetismo</h2>
-            <p class="division-sub">Simulaciones sobre cargas, circuitos, campos, inducción y ondas electromagnéticas.</p>
+            <h2>Simuladores y Formularios · Electromagnetismo</h2>
+            <p class="division-sub">Simulaciones y formularios sobre cargas, circuitos, campos, inducción y ondas electromagnéticas.</p>
           </div>
           <a class="btn" href="repartidos.html?bloque=Electromagnetismo">Catálogo PDF de Electromagnetismo →</a>
         </div>
@@ -701,10 +706,46 @@
           <article class="card">
             <div>
               <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Líneas de campo eléctrico (versión 2)</h3>
+              <p>Exploración interactiva adicional de líneas de campo eléctrico y configuraciones de carga.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/Lineas-de-campo-electrico/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
               <h3>Laboratorio de Circuitos de Corriente Continua</h3>
               <p>Análisis de circuitos eléctricos, diferencia de potencial (Volt) e intensidad (Ampere).</p>
             </div>
             <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/Laboratorio_de_Circuitos_CC/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-form">Formulario</span>
+              <h3>Formulario: Campo eléctrico</h3>
+              <p>Evaluación interactiva sobre intensidad de campo eléctrico, sentido vectorial y aplicaciones.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/FORMULARIO-CAMPO-ELECTRICO/" target="_blank" rel="noopener">Abrir formulario →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-form">Formulario</span>
+              <h3>Formulario: Campo eléctrico (Ver. 2)</h3>
+              <p>Segunda versión del formulario interactivo de campo eléctrico con consignas y registro.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/FORMULARIO-CAMPO-ELECTRICO-VER2/" target="_blank" rel="noopener">Abrir formulario →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-form">Formulario</span>
+              <h3>Formulario: Cargas en campos eléctricos</h3>
+              <p>Actividad evaluativa sobre fuerza eléctrica, aceleración y comportamiento de cargas en campos eléctricos.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/FORMULARIO-CARGAS-EN-CAMPOS-ELECTRICOS/" target="_blank" rel="noopener">Abrir formulario →</a>
           </article>
         </div>
 
@@ -717,6 +758,15 @@
               <p>Orientación y densidad de líneas de campo magnético alrededor de un imán.</p>
             </div>
             <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/campomagneticoiman/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Campo magnético (versión 2)</h3>
+              <p>Simulación interactiva complementaria para explorar campos magnéticos.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/campomag2/" target="_blank" rel="noopener">Abrir simulador →</a>
           </article>
 
           <article class="card">
@@ -902,7 +952,7 @@
         <div>
           <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.5rem;">Sobre este espacio</h2>
           <p style="color: var(--muted); font-size: 0.94rem;">
-            Este inicio reúne los <strong>simuladores interactivos</strong> por bloque temático. Los repartidos,
+            Este inicio reúne los <strong>simuladores y formularios interactivos</strong> por bloque temático. Los repartidos,
             actividades y guías de laboratorio en PDF se consultan directamente en el <strong>Catálogo PDF</strong>.
           </p>
         </div>
@@ -912,7 +962,7 @@
     <section class="contact-box" id="consulta" style="margin-top: 2rem;">
       <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.35rem;">Formulario de consulta</h2>
       <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
-        Indicá el área y el tema de tu consulta sobre simuladores, ejercicios o repartidos.
+        Indicá el área y el tema de tu consulta sobre simuladores, formularios o repartidos.
       </p>
 
       <form id="consultaForm" action="https://script.google.com/macros/s/AKfycbwrM-zZMbjarkpcX3b_rx-hD-WrzE8QosoftnLPgFV7k61mipD4KzqZOjwUpxt8pLUV/exec" method="POST">
