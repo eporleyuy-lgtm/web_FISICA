@@ -35,6 +35,8 @@
       --tag-act-fg: #075985;
       --tag-form-bg: #fef3c7;
       --tag-form-fg: #92400e;
+      --tag-game-bg: #f3e8ff;
+      --tag-game-fg: #6b21a8;
     }
 
     body.dark {
@@ -66,6 +68,8 @@
       --tag-act-fg: #7dd3fc;
       --tag-form-bg: rgba(251, 191, 36, 0.18);
       --tag-form-fg: #fcd34d;
+      --tag-game-bg: rgba(192, 132, 252, 0.18);
+      --tag-game-fg: #d8b4fe;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -217,6 +221,18 @@
       flex-wrap: wrap;
     }
 
+    .hero-btn-alt {
+      background: rgba(6, 24, 16, 0.55);
+      border-color: var(--cad-line);
+      color: #d1fae5;
+    }
+
+    .hero-btn-alt:hover {
+      background: rgba(16, 56, 38, 0.85);
+      border-color: #6ee7b7;
+      color: #ffffff;
+    }
+
     .hero-lab-frame {
       border: 1px solid var(--cad-line);
       background: rgba(6, 24, 16, 0.45);
@@ -254,7 +270,7 @@
 
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 0.5rem;
       background: var(--surface);
       padding: 0.5rem;
@@ -263,15 +279,19 @@
       border: 1px solid var(--line);
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 840px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
       .tabs { grid-template-columns: 1fr; }
     }
 
     .tab-btn {
-      padding: 0.75rem 1rem;
+      padding: 0.75rem 0.85rem;
       border: 1px solid transparent;
       background: transparent;
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       font-weight: 800;
       letter-spacing: 0.03em;
       color: var(--muted);
@@ -407,6 +427,7 @@
     .tag-sim { background: var(--tag-sim-bg); color: var(--tag-sim-fg); }
     .tag-act { background: var(--tag-act-bg); color: var(--tag-act-fg); }
     .tag-form { background: var(--tag-form-bg); color: var(--tag-form-fg); }
+    .tag-game { background: var(--tag-game-bg); color: var(--tag-game-fg); }
 
     .card h3 {
       font-size: 1.03rem;
@@ -529,7 +550,8 @@
     <div class="topbar-inner">
       <a class="brand" href="#">FÍSICA · PROF. ERNESTO MEDEIROS</a>
       <nav class="nav-links" aria-label="Navegación principal">
-        <a href="#area-trabajo">Simuladores</a>
+        <a href="#area-trabajo" onclick="irAJuegos(false)">Simuladores</a>
+        <a href="#area-trabajo" onclick="irAJuegos(true)">Juegos</a>
         <a href="#docente">Docente</a>
         <a href="#consulta">Consulta</a>
         <a href="repartidos.html" id="nav-repartidos">Catálogo PDF</a>
@@ -541,14 +563,15 @@
   <section class="hero">
     <div class="hero-inner">
       <div>
-        <div class="hero-kicker">Simulaciones interactivas y formularios por tema</div>
+        <div class="hero-kicker">Simulaciones, juegos interactivos y formularios por tema</div>
         <h1>Simuladores de Física</h1>
         <p>
-          Explorá los simuladores y formularios organizados por bloque temático. Para repartidos, guías de laboratorio
-          y actividades en PDF, accedé al catálogo completo.
+          Explorá los simuladores, juegos de laboratorio y formularios organizados por bloque temático. Para repartidos,
+          guías de laboratorio y actividades en PDF, accedé al catálogo completo.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="repartidos.html" id="hero-repartidos">Abrir catálogo PDF</a>
+          <a class="btn hero-btn-alt" href="#area-trabajo" onclick="irAJuegos(true)">Explorar Juegos</a>
         </div>
       </div>
 
@@ -563,10 +586,11 @@
   </section>
 
   <div class="nav-wrapper" id="area-trabajo">
-    <nav class="tabs" aria-label="Bloques temáticos">
-      <button class="tab-btn activo" onclick="abrirTab(this, 'tab-mecanica', 'Mecánica')">1. MECÁNICA</button>
-      <button class="tab-btn" onclick="abrirTab(this, 'tab-electro', 'Electromagnetismo')">2. ELECTROMAGNETISMO</button>
-      <button class="tab-btn" onclick="abrirTab(this, 'tab-moderna', 'Moderna')">3. FÍSICA MODERNA</button>
+    <nav class="tabs" aria-label="Bloques temáticos y juegos">
+      <button class="tab-btn activo" id="btn-tab-mecanica" onclick="abrirTab(this, 'tab-mecanica', 'Mecánica')">1. MECÁNICA</button>
+      <button class="tab-btn" id="btn-tab-electro" onclick="abrirTab(this, 'tab-electro', 'Electromagnetismo')">2. ELECTROMAGNETISMO</button>
+      <button class="tab-btn" id="btn-tab-moderna" onclick="abrirTab(this, 'tab-moderna', 'Moderna')">3. FÍSICA MODERNA</button>
+      <button class="tab-btn" id="btn-tab-juegos" onclick="abrirTab(this, 'tab-juegos', 'Electromagnetismo')">4. JUEGOS</button>
     </nav>
   </div>
 
@@ -674,6 +698,15 @@
               <p>Interacción electrostática entre cargas puntuales, distancia de separación y fuerza resultante.</p>
             </div>
             <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/Cargas-electricas-Ley-de-Coulomb/" target="_blank" rel="noopener">Abrir simulador →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-sim">Simulador</span>
+              <h3>Campo eléctrico: Introducción</h3>
+              <p>Conceptos fundamentales del campo eléctrico, cargas de prueba y representación vectorial.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/Campo-electrico-introduccion/" target="_blank" rel="noopener">Abrir simulador →</a>
           </article>
 
           <article class="card">
@@ -940,6 +973,60 @@
     </section>
 
     <!-- ==========================================
+         4. JUEGOS / GAMIFICACIÓN EN FÍSICA
+         ========================================== -->
+    <section id="tab-juegos" class="panel">
+      <div class="division-box">
+        <div class="division-header">
+          <div>
+            <h2>Juegos · Gamificación en Física</h2>
+            <p class="division-sub">Laboratorios gamificados y desafíos interactivos para poner a prueba conceptos físicos.</p>
+          </div>
+          <a class="btn" href="repartidos.html?bloque=Electromagnetismo">Catálogo PDF de Electromagnetismo →</a>
+        </div>
+
+        <h3 class="unidad-titulo">Electrostática y Campo Eléctrico</h3>
+        <div class="grid">
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-game">Juego</span>
+              <h3>Campo Nulo</h3>
+              <p>Desafío interactivo para ubicar y equilibrar cargas eléctricas hasta anular el campo resultante.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/JUEGO-CAMPO-NULO/" target="_blank" rel="noopener">Jugar →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-game">Juego</span>
+              <h3>Desafío Campo Eléctrico</h3>
+              <p>Retos progresivos sobre dirección, sentido e intensidad del vector campo eléctrico.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/JUEGO-DESAFIO-CAMPO-ELECTRICO/" target="_blank" rel="noopener">Jugar →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-game">Juego</span>
+              <h3>Detective de Cargas</h3>
+              <p>Deducción del signo y la magnitud de cargas ocultas a partir de vectores y líneas de campo.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/JUEGO-DETECTIVE-DE-CARGAS/" target="_blank" rel="noopener">Jugar →</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <span class="etiqueta tag-game">Juego</span>
+              <h3>Entre Placas</h3>
+              <p>Control de partículas cargadas inmersas en un campo eléctrico uniforme entre placas paralelas.</p>
+            </div>
+            <a class="btn btn-primary" href="https://eporleyuy-lgtm.github.io/JUEGO-ENTE-PLACAS/" target="_blank" rel="noopener">Jugar →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
          DOCENTE Y CONSULTA
          ========================================== -->
     <section class="docente-box" id="docente">
@@ -952,7 +1039,7 @@
         <div>
           <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.5rem;">Sobre este espacio</h2>
           <p style="color: var(--muted); font-size: 0.94rem;">
-            Este inicio reúne los <strong>simuladores y formularios interactivos</strong> por bloque temático. Los repartidos,
+            Este inicio reúne los <strong>simuladores, juegos y formularios interactivos</strong> por bloque temático. Los repartidos,
             actividades y guías de laboratorio en PDF se consultan directamente en el <strong>Catálogo PDF</strong>.
           </p>
         </div>
@@ -962,7 +1049,7 @@
     <section class="contact-box" id="consulta" style="margin-top: 2rem;">
       <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 0.35rem;">Formulario de consulta</h2>
       <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 1.25rem;">
-        Indicá el área y el tema de tu consulta sobre simuladores, formularios o repartidos.
+        Indicá el área y el tema de tu consulta sobre simuladores, juegos, formularios o repartidos.
       </p>
 
       <form id="consultaForm" action="https://script.google.com/macros/s/AKfycbwrM-zZMbjarkpcX3b_rx-hD-WrzE8QosoftnLPgFV7k61mipD4KzqZOjwUpxt8pLUV/exec" method="POST">
@@ -1040,6 +1127,16 @@
         const el = document.getElementById(id);
         if (el) el.href = urlBloque;
       });
+    }
+
+    function irAJuegos(activarJuegos) {
+      if (activarJuegos) {
+        const btnJuegos = document.getElementById("btn-tab-juegos");
+        if (btnJuegos) abrirTab(btnJuegos, "tab-juegos", "Electromagnetismo");
+      } else {
+        const btnMecanica = document.getElementById("btn-tab-mecanica");
+        if (btnMecanica) abrirTab(btnMecanica, "tab-mecanica", "Mecánica");
+      }
     }
 
     const consultaForm = document.getElementById("consultaForm");
